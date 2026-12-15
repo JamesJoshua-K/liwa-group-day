@@ -1,0 +1,61 @@
+# Test log
+
+Rules:
+
+- Test only with real people: an organizer with a real or likely group, or a real host.
+- Ask for consent first. Write the role, never the name. Write no phone number.
+- Do not help the tester during the task.
+- If a number is zero, write zero.
+
+## Totals (update after each test)
+
+| Measure | Value |
+|---|---|
+| Organizers tested | 0 |
+| Organizers who finished the task | 0 |
+| Median time to finish (min) | - |
+| "Would send to a host": yes / maybe / no | 0 / 0 / 0 |
+| Hosts asked | 0 |
+| Hosts who gave a quote | 0 |
+| Quote range (AED per person) | - |
+| Real requests sent end to end | 0 |
+
+## Organizer tests
+
+Copy this block for each test.
+
+### Test N
+
+- Date:
+- Role (no name):
+- Consent to publish without name: yes / no
+- Device and language (EN or AR):
+- Task: "Plan a day in Liwa for your group, next month."
+- Time to finish (min):
+- Finished: yes / no
+- Where the tester stopped, or a word the tester did not understand:
+- "Would you send this message to a host?":
+- "What price per person feels right?":
+- "What is missing?":
+- "Could you send this in the next two weeks, for a real group?": yes / maybe / no, and the tester's words:
+- One change we made after this test:
+
+## Host answers
+
+Copy this block for each host. Write the answer word for word.
+
+### Host N
+
+- Date:
+- Type of host (farm, home kitchen, coffee host), town:
+- Consent to quote the answer: yes / no
+- Consent to be listed on the page: yes / no
+- Question asked:
+- Answer (word for word):
+- Price per person (AED):
+
+## What testing changed
+
+| Date | Problem found | Change made |
+|---|---|---|
+| | | |

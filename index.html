@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Liwa Group Day: one request, one host, one price</title>
+  <meta name="description" content="Ask once for a group day in Liwa. A local host family answers with one price per person.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <p class="brand" data-i18n="brand">Liwa Group Day</p>
+      <button type="button" id="lang-btn" class="btn btn-quiet" lang="ar">العربية</button>
+    </div>
+  </header>
+
+  <div class="wrap hero">
+    <h1 data-i18n="h1">One request, one host, one price.</h1>
+    <p class="lead" data-i18n="lead">Ask once for a group day in Liwa. A local host family answers with one price per person.</p>
+  </div>
+
+  <nav class="wrap tabs" aria-label="Views">
+    <a href="#/ask" data-view="ask" data-i18n="tabAsk">Ask for a day</a>
+    <a href="#/host" data-view="host" data-i18n="tabHost">Host answer</a>
+    <a href="#/log" data-view="log" data-i18n="tabLog">My requests</a>
+  </nav>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <!-- Organizer: request form -->
+    <section id="view-ask" class="view" aria-labelledby="ask-title">
+      <div class="split">
+        <form id="ask-form" class="panel" novalidate>
+          <h2 id="ask-title" data-i18n="askTitle">Plan a group day</h2>
+          <p class="muted" data-i18n="askIntro">Fill in the form. The page writes one message in Arabic and English. You send it to a host.</p>
+          <p class="form-error" id="ask-summary" role="alert" hidden data-i18n="formErrorSummary">Please fix the fields marked below.</p>
+
+          <div class="field">
+            <label for="f-type" data-i18n="fType">Group type</label>
+            <select id="f-type" name="type" data-options="types" aria-describedby="e-type"></select>
+            <p class="err" id="e-type" hidden></p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-size" data-i18n="fSize">Group size</label>
+              <input id="f-size" name="size" type="number" inputmode="numeric" min="5" max="60" step="1" aria-describedby="h-size e-size">
+              <p class="hint" id="h-size" data-i18n="hSize">5 to 60 people</p>
+              <p class="err" id="e-size" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-budget" data-i18n="fBudget">Budget per person (AED)</label>
+              <input id="f-budget" name="budget" type="number" inputmode="numeric" min="10" max="5000" step="1" aria-describedby="h-budget e-budget">
+              <p class="hint" id="h-budget" data-i18n="hBudget">Your best guess. The host sets the price.</p>
+              <p class="err" id="e-budget" hidden></p>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-month" data-i18n="fMonth">Month</label>
+              <select id="f-month" name="month" data-options="months" aria-describedby="e-month"></select>
+              <p class="err" id="e-month" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-day" data-i18n="fDay">Day</label>
+              <select id="f-day" name="day" data-options="days" aria-describedby="e-day"></select>
+              <p class="err" id="e-day" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-from" data-i18n="fFrom">Starting city</label>
+            <select id="f-from" name="from" data-options="cities" aria-describedby="e-from"></select>
+            <p class="err" id="e-from" hidden></p>
+          </div>
+
+          <div class="field" id="wrap-from-other" hidden>
+            <label for="f-from-other" data-i18n="fFromOther">Name of the city</label>
+            <input id="f-from-other" dir="auto" name="fromOther" type="text" maxlength="40" autocomplete="off" aria-describedby="e-from-other">
+            <p class="err" id="e-from-other" hidden></p>
+          </div>
+
+          <fieldset class="field" aria-describedby="h-menu e-menu">
+            <legend data-i18n="fMenu">What would you like?</legend>
+            <div class="checks" data-checks="menu" data-name="menu"></div>
+            <p class="hint" id="h-menu" data-i18n="hMenu">Only at the host's own place. No dune driving and no camping.</p>
+            <p class="err" id="e-menu" hidden></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-needs" data-i18n="fNeeds">Any needs (optional)</label>
+            <textarea id="f-needs" dir="auto" name="needs" rows="2" maxlength="200" aria-describedby="h-needs e-needs"></textarea>
+            <p class="hint" id="h-needs" data-i18n="hNeeds">For example: wheelchair access, women-only group, food allergies.</p>
+            <p class="err" id="e-needs" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn-main" data-i18n="submitAsk">Write the message</button>
+        </form>
+
+        <div class="panel out" aria-live="polite">
+          <h2 data-i18n="outTitle">Your message</h2>
+          <p class="muted" id="ask-empty" data-i18n="emptyOut">Your message shows here after you fill in the form.</p>
+          <div id="ask-out" hidden>
+            <p class="muted" data-i18n="outHint">Send this message to one host. The link in it opens the answer form for the host.</p>
+            <label class="sr" for="ask-msg" data-i18n="outTitle">Your message</label>
+            <textarea id="ask-msg" class="msg" rows="14" readonly></textarea>
+            <div class="actions">
+              <button type="button" class="btn btn-main" data-copy="ask-msg" data-i18n="copy">Copy message</button>
+            </div>
+            <p class="status" data-status="ask-msg" role="status"></p>
+            <div id="host-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Host: answer form -->
+    <section id="view-host" class="view" aria-labelledby="host-title" hidden>
+      <div class="split">
+        <div class="panel">
+          <h2 id="host-title" data-i18n="hostTitle">Answer a request</h2>
+
+          <form id="paste-form" class="field-group" novalidate>
+            <p class="muted" data-i18n="hostIntro">Open the link from the organizer, or paste the message here.</p>
+            <div class="field">
+              <label for="f-paste" data-i18n="fPaste">Request message or link</label>
+              <textarea id="f-paste" dir="auto" rows="3" aria-describedby="e-paste"></textarea>
+              <p class="err" id="e-paste" hidden></p>
+            </div>
+            <button type="submit" class="btn btn-quiet" data-i18n="pasteBtn">Open request</button>
+          </form>
+
+          <div id="req-box" hidden>
+            <h3 data-i18n="reqSummary">The request</h3>
+            <dl class="facts" id="req-facts"></dl>
+          </div>
+
+          <form id="host-form" novalidate hidden>
+            <p class="form-error" id="host-summary" role="alert" hidden data-i18n="formErrorSummary">Please fix the fields marked below.</p>
+            <fieldset class="field" aria-describedby="e-can">
+              <legend data-i18n="fCan">Can you host this group?</legend>
+              <div class="checks inline">
+                <label class="check"><input type="radio" name="can" value="yes"><span data-i18n="yes">Yes</span></label>
+                <label class="check"><input type="radio" name="can" value="no"><span data-i18n="no">No</span></label>
+              </div>
+              <p class="err" id="e-can" hidden></p>
+            </fieldset>
+
+            <div id="yes-fields" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="f-price" data-i18n="fPrice">Price per person (AED)</label>
+                  <input id="f-price" type="number" inputmode="numeric" min="10" max="5000" step="1" aria-describedby="e-price">
+                  <p class="err" id="e-price" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-deposit" data-i18n="fDeposit">Deposit for the group (AED)</label>
+                  <input id="f-deposit" type="number" inputmode="numeric" min="0" max="100000" step="1" aria-describedby="h-deposit e-deposit">
+                  <p class="hint" id="h-deposit" data-i18n="hDeposit">Enter 0 if you do not ask for a deposit.</p>
+                  <p class="err" id="e-deposit" hidden></p>
+                </div>
+              </div>
+
+              <fieldset class="field" aria-describedby="e-inc">
+                <legend data-i18n="fIncluded">What is included</legend>
+                <div class="checks" data-checks="menu" data-name="inc"></div>
+                <p class="err" id="e-inc" hidden></p>
+              </fieldset>
+
+              <div class="field">
+                <label for="f-inc-other" data-i18n="fIncOther">Other things included (optional)</label>
+                <input id="f-inc-other" dir="auto" type="text" maxlength="120" autocomplete="off" aria-describedby="e-inc-other">
+                <p class="err" id="e-inc-other" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="f-date" data-i18n="fDate">Earliest date</label>
+                <input id="f-date" type="date" aria-describedby="e-date">
+                <p class="err" id="e-date" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-note" data-i18n="fNote">Note to the organizer (optional)</label>
+              <textarea id="f-note" dir="auto" rows="2" maxlength="200" aria-describedby="e-note"></textarea>
+              <p class="err" id="e-note" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-main" data-i18n="makeReply">Write the reply</button>
+          </form>
+        </div>
+
+        <div class="panel out" aria-live="polite">
+          <h2 data-i18n="replyTitle">Reply message</h2>
+          <p class="muted" id="host-empty" data-i18n="emptyReply">The answer card and the reply show here after you fill in the form.</p>
+          <div id="host-out" hidden>
+            <div class="card" id="host-card"></div>
+            <label class="sr" for="reply-msg" data-i18n="replyTitle">Reply message</label>
+            <textarea id="reply-msg" class="msg" rows="12" readonly></textarea>
+            <div class="actions">
+              <button type="button" class="btn btn-main" data-copy="reply-msg" data-i18n="copy">Copy message</button>
+              <a class="btn btn-quiet" id="reply-wa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sendWa">Send by WhatsApp</a>
+            </div>
+            <p class="status" data-status="reply-msg" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizer: view of the host answer -->
+    <section id="view-card" class="view" aria-labelledby="card-title" hidden>
+      <div class="panel narrow">
+        <h2 id="card-title" data-i18n="cardView">Answer for your request</h2>
+        <div class="card" id="org-card"></div>
+        <p class="note" data-i18n="checkBefore">Confirm the price and the date with the host before you pay a deposit.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="save-card" data-i18n="saveLog">Save to my requests</button>
+        </div>
+        <p class="status" id="save-status" role="status"></p>
+      </div>
+    </section>
+
+    <!-- Bad link -->
+    <section id="view-bad" class="view" hidden>
+      <div class="panel narrow">
+        <p class="form-error" data-i18n="badLink">This link is damaged or incomplete. Ask the sender for the link again.</p>
+        <p><a href="#/ask" data-i18n="tabAsk">Ask for a day</a></p>
+      </div>
+    </section>
+
+    <!-- Local log -->
+    <section id="view-log" class="view" aria-labelledby="log-title" hidden>
+      <div class="panel narrow">
+        <h2 id="log-title" data-i18n="logTitle">Requests on this device</h2>
+        <p class="muted" data-i18n="logIntro">This list stays in this browser. It holds no names and no phone numbers.</p>
+        <p class="muted" id="log-empty" data-i18n="logEmpty">No requests yet. Write a message in "Ask for a day" and it shows here.</p>
+        <ol class="log" id="log-list"></ol>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="log-csv" data-i18n="csv">Download CSV</button>
+          <button type="button" class="btn btn-quiet" id="log-clear" data-i18n="clear">Clear the list</button>
+        </div>
+        <p class="status" id="log-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p data-i18n="footer">A Tatweer Hackathon entry, Track 2 (Community), Al Dhafra. No host is listed yet. A price on this page comes only from a host's own answer.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/hosts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
