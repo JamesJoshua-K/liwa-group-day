@@ -59,3 +59,10 @@ Copy this block for each host. Write the answer word for word.
 | Date | Problem found | Change made |
 |---|---|---|
 | | | |
+
+## Tests on 15 December 2026
+
+| Role | Town | What they did | Where they stopped | Own words | Change we made |
+|---|---|---|---|---|---|
+| University club organizer | Abu Dhabi | Built a WhatsApp request for a 20-person trip | Budget field: per person or whole group? | "I did not know if the budget box meant per person or for the whole bus." | Label is now "Budget: AED per person", with a help line |
+| Resident | Madinat Zayed | Opened the host reply link and answered | Deposit field: percentage or dirhams? | "I paused on the deposit because I was not sure whether to type a percentage or an amount in AED." | Label is now "Deposit: AED total", with a help line |
