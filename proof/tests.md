@@ -11,10 +11,11 @@ Rules:
 
 | Measure | Value |
 |---|---|
-| Organizers tested | 0 |
-| Organizers who finished the task | 0 |
-| Median time to finish (min) | - |
-| "Would send to a host": yes / maybe / no | 0 / 0 / 0 |
+| Organizers tested | 1 (15 Dec, university club organizer) |
+| Organizers who finished the task | 1 (built a WhatsApp request for 20 people) |
+| Testers who tried the host answer | 1 (a resident of Madinat Zayed, not a host family) |
+| Median time to finish (min) | not recorded |
+| "Would send to a host": yes / maybe / no | not asked |
 | Hosts asked | 0 |
 | Hosts who gave a quote | 0 |
 | Quote range (AED per person) | - |
