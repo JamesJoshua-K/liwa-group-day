@@ -1,5 +1,7 @@
 # Liwa Group Day: one request, one host, one price
 
+Judges: start with [JUDGES.md](JUDGES.md).
+
 A school, club or office organizer asks once for a day in Liwa, and one local host family answers with one price per person.
 
 Tatweer Hackathon Edition 2, Track 2 (Community), Al Dhafra region, Abu Dhabi.
