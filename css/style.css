@@ -207,3 +207,34 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 /* ---------- footer ---------- */
 .foot { padding-block: 28px 40px; color: var(--muted); font-size: .875rem; }
 .foot p { max-width: 70ch; margin: 0; }
+
+/* iOS-style and motion layer, 19 Dec 2026. CSS only. Motion is off with reduced motion. */
+:root { --bg: #f2f2f7; --surface: #ffffff; --surface-2: #f2f2f7; --line: #e3e3e8; --r-control: 12px; --r-panel: 20px; --spring: cubic-bezier(.32,.72,0,1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b0b0f; --surface: #1c1c1e; --surface-2: #2c2c2e; --line: #2c2c2e; } }
+body { -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background: radial-gradient(35vmax 35vmax at 15% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+              radial-gradient(30vmax 30vmax at 90% 35%, color-mix(in srgb, #e0a458 16%, transparent), transparent 70%); }
+h1 { letter-spacing: -.025em; }
+.panel { border: 0 !important; border-radius: var(--r-panel); box-shadow: 0 1px 1px rgb(0 0 0 / .03), 0 4px 18px rgb(0 0 0 / .05); }
+.card { border-radius: 16px; }
+input, select, textarea { border-color: transparent !important; background: var(--surface-2) !important; border-radius: 12px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+button, .btn { border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(4vmax,-3vmax,0) scale(1.08); } 100% { transform: translate3d(-3vmax,2vmax,0) scale(1); } }
+  html { scroll-behavior: smooth; }
+  body::before { animation: drift 18s ease-in-out infinite alternate; }
+  .top, main h1, main h1 + p { animation: rise .8s var(--spring) both; }
+  main h1 + p { animation-delay: .1s; }
+  .card { animation: rise .6s var(--spring) both; }
+  .panel { transition: transform .5s var(--spring), box-shadow .5s var(--spring); }
+  .panel:hover { box-shadow: 0 2px 4px rgb(0 0 0 / .04), 0 12px 32px rgb(0 0 0 / .08); }
+  button, .btn { transition: transform .45s var(--spring), box-shadow .3s, background-color .25s; }
+  button:hover, .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent); }
+  button:active, .btn:active { transform: scale(.95); }
+  input, select, textarea { transition: box-shadow .35s var(--spring), transform .35s var(--spring); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { transform: scale(1.01); }
+}
