@@ -150,7 +150,7 @@ The page writes all data from a link as text, not as HTML. The helper `el()` in 
 
 ## 7. User tests
 
-Tests on 15 December 2026, from `proof/tests.md`. We write the role and the town, never the name.
+Tests on 15 December 2026, from `proof/tests.md`. We write the role and the town, never the name. The resident answered as a host, but the resident is not a host family.
 
 | Role | Town | What they did | Where they stopped | Own words | Change we made |
 |---|---|---|---|---|---|

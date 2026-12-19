@@ -21,45 +21,14 @@ Rules:
 | Quote range (AED per person) | - |
 | Real requests sent end to end | 0 |
 
-## Organizer tests
-
-Copy this block for each test.
-
-### Test N
-
-- Date:
-- Role (no name):
-- Consent to publish without name: yes / no
-- Device and language (EN or AR):
-- Task: "Plan a day in Liwa for your group, next month."
-- Time to finish (min):
-- Finished: yes / no
-- Where the tester stopped, or a word the tester did not understand:
-- "Would you send this message to a host?":
-- "What price per person feels right?":
-- "What is missing?":
-- "Could you send this in the next two weeks, for a real group?": yes / maybe / no, and the tester's words:
-- One change we made after this test:
-
-## Host answers
-
-Copy this block for each host. Write the answer word for word.
-
-### Host N
-
-- Date:
-- Type of host (farm, home kitchen, coffee host), town:
-- Consent to quote the answer: yes / no
-- Consent to be listed on the page: yes / no
-- Question asked:
-- Answer (word for word):
-- Price per person (AED):
-
 ## What testing changed
 
 | Date | Problem found | Change made |
 |---|---|---|
-| | | |
+| 2026-12-15 | The organizer did not know if the budget was per person or for the whole group. | Label "Budget: AED per person", with a help line |
+| 2026-12-15 | The resident did not know if the deposit was a percentage or an amount. | Label "Deposit: AED total", with a help line |
+
+No host family has been asked yet. Hosts asked: 0.
 
 ## Tests on 15 December 2026
 

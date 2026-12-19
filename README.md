@@ -9,8 +9,7 @@ Tatweer Hackathon Edition 2, Track 2 (Community), Al Dhafra region, Abu Dhabi.
 ## Who gains
 
 - Host families in Liwa, Mezaira'a or Madinat Zayed. Examples: a farm with a date tasting, a home kitchen, a camp host that serves coffee.
-- 1 or 2 young local guides that the host employs for the day.
-- What they gain: a group order of 10 to 40 people in a quiet month, with the price agreed first and a deposit.
+- What they gain: a group order of 5 to 60 people in a quiet month, with the price agreed first and a deposit.
 
 The first menu has 4 items only: farm visit and dates tasting, home lunch, evening coffee, heritage talk. All take place at the host's own place. There is no dune driving and no camping, because we did not check the licence rules for them.
 
@@ -35,6 +34,7 @@ For a local server: `python -m http.server 8765`, then open `http://localhost:87
 ## What is real and what is not
 
 - Real: the form, the message, the host answer, the answer card, and the log on this device with a CSV download.
+- Real: 2 user tests on 15 December, and the label changes that they caused. See `proof/tests.md`.
 - Not real yet: there is no listed host. The host list in `js/hosts.js` is empty. The page shows no host, no price, no review and no count until a real host agrees.
 - Every price on the page comes only from a host's own answer.
 - A native speaker has not checked the Arabic yet.
